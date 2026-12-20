@@ -1,0 +1,83 @@
+{
+  "style": "High-end cinematic 3D digital illustration, realistic sci-fi concept art, single perfectly centered spherical planet occupying approximately 75% of the frame, isolated on pure solid black background (#000000), dramatic directional key light from one side creating strong three-dimensional shading, soft realistic atmospheric rim lighting glow, no stars, no text, no logo, no frame, square aspect ratio 1:1, 8k resolution textures.",
+  "planets": [
+    {
+      "id": "orion",
+      "name_ko": "오리온",
+      "prompt": "Centered deep cobalt blue ocean planet occupying 75% of the frame on pure solid black background (#000000). Highly detailed swirling white hurricane clouds and delicate cyclone storm layers cast subtle shadows over vast abyssal waters. Cinematic directional lighting with a serene deep-blue atmospheric rim light scattering on the crescent edge, deep ocean glare, photorealistic 8k render, no stars, no background elements, square composition.",
+      "design_note_ko": "홈페이지의 신뢰감을 상징하는 짙은 코발트 블루 심해와 정교한 백색 소용돌이 구름 레이어 연출"
+    },
+    {
+      "id": "andromeda",
+      "name_ko": "안드로메다",
+      "prompt": "Centered vibrant gas giant planet occupying 75% of the frame on pure solid black background (#000000), framed completely within the canvas by a stunning, thin, illuminated planetary ring system. Atmospheric bands of electric violet, radiant magenta, and deep purple fluid vortexes with fluorescent auroral glow at the poles. Crisp directional side lighting casting planet shadow across the rings, bioluminescent data-stream aesthetic, photorealistic 8k, no stars, square composition.",
+      "design_note_ko": "데이터 분석의 통찰을 담은 일렉트릭 바이올렛 가스 스트라이프와 프레임 내에 정교하게 들어찬 발광 고리 시스템"
+    },
+    {
+      "id": "vega",
+      "name_ko": "베가",
+      "prompt": "Centered crimson red desert planet occupying 75% of the frame on pure solid black background (#000000). Rugged textured surface featuring deep tectonic chasms and colossal canyons inspired by Valles Marineris, enveloped in dynamic swirling rust and terracotta dust storms. High-contrast directional sunlight carving dramatic shadows across geological fractures, warm reddish atmospheric haze rim glow, photorealistic 8k, no stars, square composition.",
+      "design_note_ko": "모바일 앱의 역동성을 표현한 붉은 단애 협곡 지형과 표면을 휘감는 활동적인 모래폭풍 디테일"
+    },
+    {
+      "id": "sirius",
+      "name_ko": "시리우스",
+      "prompt": "Centered frozen ice crystal planet occupying 75% of the frame on pure solid black background (#000000). Translucent vitreous glacial surface covered in intricate geometric crevasses and fissures, with a bright pulsating neon cyan subsurface under-glow radiating from within. Sharp directional light producing prismatic crystal refractions and a vivid cyan atmospheric rim glow, sophisticated and futuristic AI aesthetic, photorealistic 8k, no stars, square composition.",
+      "design_note_ko": "사내 AI의 정밀함을 상징하는 투명한 빙결 크리스털과 균열 내부에서 빛나는 지능적인 네온 시안 발광"
+    },
+    {
+      "id": "polaris",
+      "name_ko": "폴라리스",
+      "prompt": "Centered golden volcanic molten lava planet occupying 75% of the frame on pure solid black background (#000000). Craggy obsidian basalt tectonic crust fractured by glowing networks of incandescent golden amber magma and molten rivers with intense heat-bloom effects. Harsh directional key light contrasting dark volcanic rock against blazing fissures, fiery amber atmospheric glow along the horizon, photorealistic 8k, no stars, square composition.",
+      "design_note_ko": "캠페인의 폭발적 에너지를 시각화한 흑요석 암반과 황금빛 고열 마그마 균열의 강렬한 대비"
+    },
+    {
+      "id": "rigel",
+      "name_ko": "리겔",
+      "prompt": "Centered lush terrestrial biosphere planet occupying 75% of the frame on pure solid black background (#000000). Vibrant emerald green rainforest continents interwoven with glowing turquoise and jade-tinted shallow coral oceans. Light wispy atmospheric vapor and thin cloud streaks floating above dense canopies, illuminated by warm directional sunlight with an organic vibrant green-blue atmospheric scattering rim glow, photorealistic 8k, no stars, square composition.",
+      "design_note_ko": "신규 서비스의 무한한 가능성을 나타내는 풍요로운 에메랄드 밀림 대륙과 옥색 바다의 생명력"
+    },
+    {
+      "id": "capella",
+      "name_ko": "카펠라",
+      "prompt": "Centered cinematic gas giant planet occupying 75% of the frame on pure solid black background (#000000). Swirling atmospheric bands of hot pink, coral and magenta storms, with thin film-strip like luminous bands wrapping around the equator, a glowing vortex storm like a camera lens eye. Dramatic directional key light from the left, soft rose atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "쇼츠 영상 제작 — 필름 띠처럼 감기는 핑크·코랄 폭풍대와 카메라 렌즈 같은 소용돌이 눈"
+    },
+    {
+      "id": "deneb",
+      "name_ko": "데네브",
+      "prompt": "Centered crystalline indigo planet occupying 75% of the frame on pure solid black background (#000000). Deep indigo and violet crystal surface laced with glowing luminous neural network veins and synapse-like nodes of soft lavender light, like a living second brain. Dramatic directional key light from the left, cool periwinkle atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "세컨브레인 — 남보라 수정 표면에 신경망처럼 빛나는 시냅스 줄기"
+    },
+    {
+      "id": "arcturus",
+      "name_ko": "아크투루스",
+      "prompt": "Centered planet occupying 75% of the frame on pure solid black background (#000000). Two distinct worlds merging into one sphere: the left hemisphere is a deep teal ocean world with swirling white clouds, the right hemisphere is a golden amber nebula-like gas atmosphere, and they spiral into each other along a luminous glowing seam of light that winds across the surface like a braided ribbon. Dramatic directional key light from the left, soft teal and gold atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "두 사이트를 합친 프로젝트 — 청록 바다 반구와 황금 성운 반구가 빛나는 이음매를 따라 서로 감겨 하나가 된다"
+    },
+    {
+      "id": "altair",
+      "name_ko": "알타이르",
+      "prompt": "Centered vibrant ocean planet occupying 75% of the frame on pure solid black background (#000000). Deep coral, rose and magenta seas under swirling clouds, with luminous ribbons of light rising like upward-trending graph waves across the atmosphere, small bright glints like notification sparks scattered over the clouds. Dramatic directional key light from the left with three-dimensional shading, warm rose atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "트렌드 블로그 — 산호빛 바다 위로 상승 그래프처럼 솟는 빛의 물결과 알림처럼 반짝이는 불빛"
+    },
+    {
+      "id": "procyon",
+      "name_ko": "프로키온",
+      "prompt": "Centered gas giant planet occupying 75% of the frame on pure solid black background (#000000). Neon fuchsia and electric cyan atmosphere streaked with tall vertical bands of light like a glowing smartphone screen, and one bright triangular storm vortex shaped like a play button in the southern hemisphere. Dramatic directional key light from the left with strong three-dimensional shading, vivid fuchsia atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "쇼츠 자동 제작 — 세로 화면처럼 솟은 네온 빛 띠와 재생 버튼 모양의 소용돌이"
+    },
+    {
+      "id": "spica",
+      "name_ko": "스피카",
+      "prompt": "Centered fictional alien planet (not Earth, no recognizable real-world continents or coastlines) occupying 75% of the frame on pure solid black background (#000000). Rich golden and emerald-green alien surface with invented continent shapes with flowing liquid-gold rivers, crossed by a network of glowing light paths that link bright city-like nodes together like a chain of connected links across the globe. Dramatic directional key light from the left with strong three-dimensional shading and a natural soft terminator, warm golden atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, no coins, no currency symbols, square 1:1 composition.",
+      "design_note_ko": "머니링크 — 금빛 강과 초록 대지 위를 빛의 길이 이어 도시 같은 거점들을 사슬처럼 연결"
+    },
+    {
+      "id": "canopus",
+      "name_ko": "카노푸스",
+      "prompt": "Centered fictional alien ocean planet (not Earth, no recognizable real-world continents) occupying 75% of the frame on pure solid black background (#000000). Calm turquoise and aquamarine seas covered in gentle rolling wave patterns like ripples, scattered small coral-pink island atolls, soft wispy clouds. A warm peach and soft coral sunrise glow along the lit edge. Dramatic directional key light from the left with strong three-dimensional shading and a natural soft terminator, turquoise atmospheric rim glow on the crescent edge, photorealistic 8k, no stars, no text, square 1:1 composition.",
+      "design_note_ko": "개인 대시보드 「파도」 — 잔잔한 물결이 이는 청록 바다와 산호빛 섬, 가장자리의 복숭아빛 아침 햇살"
+    }
+  ]
+}

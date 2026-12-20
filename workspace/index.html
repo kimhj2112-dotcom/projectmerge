@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>whatareaidoing 작업실 — Project Merge</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="merge.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>WHATAREAIDOING 작업실</h1>
+        <p>우주(Company Agent Universe)에서 넘겨받은 프롬프트로 작업을 이어가는 곳 · 카드를 누르면 그 프로젝트 프롬프트를 새로 만든다</p>
+      </div>
+      <a class="back-universe" href="/" id="backUniverse">🚀 우주로 돌아가기</a>
+    </header>
+    <!-- 핸드오프 패널: 우주에서 넘어온 프롬프트 (1분마다 새로 그리는 #app 과 분리) -->
+    <div id="handoff"></div>
+    <!-- 내용은 app.js가 /api/vault(볼트 노트에서 만든 것)를 읽어 그린다 -->
+    <div id="app">
+      <div class="status-box">불러오는 중…</div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/motion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

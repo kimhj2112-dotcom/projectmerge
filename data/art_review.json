@@ -1,0 +1,86 @@
+[
+  {
+    "id": "capella",
+    "planet": "카펠라",
+    "project": "쇼츠 영상 제작",
+    "date": "2026-11-29",
+    "candidates": {
+      "gemini": "assets/art-review/capella_gemini.png",
+      "chatgpt": "assets/art-review/capella_chatgpt.png"
+    },
+    "winner": "chatgpt",
+    "reason": "ChatGPT안: 폭풍 띠·소용돌이 디테일이 풍부하고 빛이 자연스러우며 워터마크가 없음. 제미나이안은 낮·밤 경계가 세로 직선으로 끊겨 어색함."
+  },
+  {
+    "id": "deneb",
+    "planet": "데네브",
+    "project": "세컨브레인 만들기",
+    "date": "2026-11-29",
+    "candidates": {
+      "gemini": "assets/art-review/deneb_gemini.png",
+      "chatgpt": "assets/art-review/deneb_chatgpt.png"
+    },
+    "winner": "gemini",
+    "reason": "제미나이안: '신경망 줄기 + 시냅스 노드' 의도를 정확히 표현하고 측면 조명으로 입체감이 있음(워터마크는 원형 크롭 밖). ChatGPT안은 채도가 과하고 조명이 평평해 프랙털처럼 보임."
+  },
+  {
+    "id": "arcturus",
+    "planet": "아크투루스",
+    "project": "projectmerge",
+    "date": "2026-11-29",
+    "candidates": {
+      "gemini": "assets/art-review/arcturus_gemini.png",
+      "chatgpt": "assets/art-review/arcturus_chatgpt.png"
+    },
+    "winner": "gemini",
+    "reason": "제미나이안: '두 세계를 잇는 빛나는 땋은 이음매' 의도를 그대로 그렸고 측면 조명으로 입체감이 있음(워터마크는 원형 크롭 밖). ChatGPT안은 화려하지만 이음매가 없고 조명이 평평하며 금빛 성운보다 불꽃에 가까움."
+  },
+  {
+    "id": "altair",
+    "planet": "알타이르",
+    "project": "trendblog",
+    "date": "2026-11-29",
+    "candidates": {
+      "gemini": "assets/art-review/altair_gemini.png",
+      "chatgpt": null
+    },
+    "winner": "gemini",
+    "reason": "ChatGPT는 무료 이미지 한도에 도달해 2안을 못 만듦 → 제미나이 1안만 심사. 상승 그래프 같은 빛줄기 · 알림 불빛 의도에 맞고 측면 조명도 자연스러워 적용(워터마크는 원형 크롭 밖). 한도가 풀리면 ChatGPT안을 만들어 다시 비교 가능."
+  },
+  {
+    "id": "procyon",
+    "planet": "프로키온",
+    "project": "makeshort",
+    "date": "2026-11-30",
+    "candidates": {
+      "gemini": "assets/art-review/procyon_gemini.png",
+      "chatgpt": "assets/art-review/procyon_chatgpt.png"
+    },
+    "winner": "chatgpt",
+    "reason": "ChatGPT안: 세로 빛 띠와 재생 버튼 모양 소용돌이가 대기 속에 자연스럽게 녹아 있고 워터마크가 없음(조명은 조금 평평). 제미나이안은 왼쪽 절반이 세로 직선으로 잘린 듯 어둡고, 재생 버튼이 표면에 붙인 네온 아이콘처럼 어색함."
+  },
+  {
+    "id": "spica",
+    "planet": "스피카",
+    "project": "moneylink",
+    "date": "2026-11-30",
+    "candidates": {
+      "gemini": "assets/art-review/spica_gemini.png",
+      "chatgpt": null
+    },
+    "winner": "gemini",
+    "reason": "ChatGPT는 무료 이미지 한도로 생성 못함. 제미나이 1차안(spica_gemini_v1.png)은 실제 지구 대륙이 그대로 보여 탈락 → '가상 행성'으로 프롬프트를 고쳐 2차안 적용: 금빛 강 · 사슬처럼 이어진 빛의 거점 의도에 맞고 경계 조명도 자연스러움."
+  },
+  {
+    "id": "canopus",
+    "planet": "카노푸스",
+    "project": "myfolder",
+    "date": "2026-11-30",
+    "candidates": {
+      "gemini": "assets/art-review/canopus_gemini.png",
+      "chatgpt": "assets/art-review/canopus_chatgpt.png"
+    },
+    "winner": "chatgpt",
+    "reason": "ChatGPT안: 청록 바다 · 산호빛 섬 · 가장자리 복숭아빛 햇살까지 의도가 모두 살아 있고 선명함(조명은 다소 평평). 제미나이안은 잔물결은 좋지만 색이 바래고, 오른쪽 절반이 세로 직선 경계로 어두움."
+  }
+]

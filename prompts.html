@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>행성 이미지 작업실 — Gemini 앱 연동</title>
+  <style>
+    :root { --line: rgba(140,170,255,.22); --muted: #8b97c4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; color: #e6ecff; padding: 32px 22px 60px;
+      font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+      background: radial-gradient(ellipse at 20% 0%, #1e1b4b 0%, transparent 55%),
+                  radial-gradient(ellipse at 90% 30%, #3b0764 0%, transparent 50%), #02030a;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    h1 { font-size: 24px; letter-spacing: 1px; }
+    h1 span { background: linear-gradient(90deg,#7dd3fc,#f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    a.back { color: #7dd3fc; text-decoration: none; font-size: 14px; }
+    .steps {
+      margin: 18px 0 26px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(12,18,40,.6); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    .steps div { font-size: 13px; line-height: 1.55; color: #cbd5ff; }
+    .steps b { display: block; color: #fde68a; font-size: 12px; margin-bottom: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(12,18,40,.62);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .head { display: flex; gap: 14px; align-items: center; }
+    .preview {
+      width: 84px; height: 84px; border-radius: 50%; flex: none; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 35% 30%, var(--c), #000 75%); box-shadow: 0 0 24px var(--c);
+    }
+    .preview img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+    .head h2 { font-size: 18px; }
+    .head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge { display: inline-block; margin-top: 6px; font-size: 11px; padding: 2px 8px; border-radius: 8px; }
+    .badge.ok { background: rgba(34,197,94,.18); color: #86efac; }
+    .badge.no { background: rgba(148,163,184,.15); color: #cbd5e1; }
+    textarea {
+      width: 100%; height: 128px; resize: vertical; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(0,0,0,.35); color: #dbe4ff; font: 12px/1.5 Consolas, monospace; padding: 10px;
+    }
+    .note { font-size: 12px; color: #cbd5ff; }
+    .row { display: flex; gap: 10px; }
+    button {
+      flex: 1; padding: 10px; border-radius: 10px; border: 0; cursor: pointer; font-weight: 700; font-size: 13px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed); color: #fff;
+    }
+    button.ghost { background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+    button:active { transform: scale(.98); }
+    .drop {
+      border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center;
+      font-size: 13px; color: var(--muted); cursor: pointer; transition: .2s;
+    }
+    .drop.over { border-color: #7dd3fc; background: rgba(125,211,252,.08); color: #e0f2fe; }
+    .drop.busy { opacity: .6; pointer-events: none; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 20px;
+      border-radius: 12px; background: #0f172a; border: 1px solid var(--line); font-size: 14px;
+      opacity: 0; transition: .3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+    .rv-title { font-size: 16px; margin: 26px 0 10px; } .rv-title small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
+    .rv { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px; align-items: center; padding: 14px; margin-bottom: 12px;
+          border: 1px solid var(--line); border-radius: 14px; background: rgba(12,18,40,.6); animation: rvIn .5s ease both; }
+    .rv figure { position: relative; text-align: center; font-size: 12px; color: var(--muted); }
+    .rv img { width: 100%; max-width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 6px;
+              opacity: .45; filter: grayscale(.6); transition: .4s; }
+    .rv figure.win img { opacity: 1; filter: none; box-shadow: 0 0 34px rgba(250,204,21,.45); }
+    .rv figure.win figcaption::before { content: "🏆 선택 · "; color: #facc15; font-weight: 700; }
+    .rv p { font-size: 13px; line-height: 1.6; } .rv p b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .rv-none { width: 100%; max-width: 220px; aspect-ratio: 1; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center;
+               border: 1px dashed var(--line); color: var(--muted); font-size: 12px; }
+    @keyframes rvIn { from { opacity: 0; transform: translateY(10px); } }
+    @media (max-width: 760px) { .rv { grid-template-columns: 1fr 1fr; } .rv p { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎨 <span>행성 이미지 작업실</span></h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">같은 프롬프트로 제미나이(아틀리에호) · ChatGPT(스크라이브호) 2안 생성 → 커맨더호(Claude)가 비교해 선택 → 여기에 업로드</p>
+    </div>
+    <a class="back" href="/">← 우주로 돌아가기</a>
+  </header>
+
+  <section class="steps">
+    <div><b>STEP 1</b>행성 카드의 <b style="display:inline;color:#7dd3fc">프롬프트 복사</b> 버튼 클릭</div>
+    <div><b>STEP 2</b><b style="display:inline;color:#7dd3fc">제미나이 · ChatGPT</b> 둘 다에 붙여넣고 전송 → 더 나은 안 고르기</div>
+    <div><b>STEP 3</b>생성된 이미지를 열어 <b style="display:inline;color:#7dd3fc">다운로드</b></div>
+    <div><b>STEP 4</b>받은 파일을 해당 행성 카드의 점선 칸에 <b style="display:inline;color:#7dd3fc">끌어다 놓기</b> → 우주 화면에 자동 반영</div>
+  </section>
+
+  <h2 class="rv-title">⚖️ 2안 심사 기록 <small>제미나이 vs ChatGPT — 커맨더호 판정</small></h2>
+  <div id="review"></div>
+
+  <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 2안 심사 기록 (data/art_review.json)
+fetch("/api/art-review").then((r) => r.json()).then((list) => {
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  document.getElementById("review").innerHTML = list.map((r, i) => `
+    <div class="rv" style="animation-delay:${i * 120}ms">
+      ${["gemini", "chatgpt"].map((k) => `<figure class="${r.winner === k ? "win" : ""}">
+        ${r.candidates[k] ? `<img src="${esc(r.candidates[k])}" alt="${esc(r.planet)} ${k} 후보" loading="lazy">`
+          : `<div class="rv-none">생성 못함</div>`}
+        <figcaption>${k === "gemini" ? "제미나이 (아틀리에호)" : "ChatGPT (스크라이브호)"}</figcaption></figure>`).join("")}
+      <p><b>🪐 ${esc(r.planet)} · ${esc(r.project)}</b>${esc(r.reason)}<br><small style="color:var(--muted)">${esc(r.date)}</small></p>
+    </div>`).join("") || `<p style="color:var(--muted)">아직 심사 기록이 없어요.</p>`;
+}).catch(() => {});
+
+(async () => {
+  const toast = (msg) => {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+  };
+  const [prompts, state] = await Promise.all([
+    fetch("/api/prompts").then((r) => r.json()),
+    fetch("/api/state").then((r) => r.json()),
+  ]);
+  const byId = Object.fromEntries(state.projects.map((p) => [p.id, p]));
+
+  const fullPrompt = (p) =>
+    `Generate a square (1:1) image.\n\n${p.prompt}\n\nStyle: ${prompts.style}`;
+
+  const grid = document.getElementById("grid");
+  for (const pl of prompts.planets) {
+    const proj = byId[pl.id] || {};
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="head">
+        <div class="preview" style="--c:${proj.color || "#64748b"}"></div>
+        <div>
+          <h2 style="color:${proj.color}">🪐 ${pl.name_ko} <small style="color:var(--muted);font-size:12px">${pl.id}</small></h2>
+          <p>${proj.project || ""}</p>
+          <span class="badge"></span>
+        </div>
+      </div>
+      <div class="note">🎨 ${pl.design_note_ko || ""}</div>
+      <textarea readonly></textarea>
+      <div class="row">
+        <button class="copy">📋 프롬프트 복사</button>
+        <button class="ghost open">✨ 제미나이</button>
+        <button class="ghost open-gpt">💬 ChatGPT</button>
+      </div>
+      <label class="drop">⬇️ 다운로드한 이미지를 여기에 끌어다 놓기<br><small>또는 클릭해서 파일 선택 (PNG / JPG / WEBP)</small>
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </label>`;
+    const ta = card.querySelector("textarea");
+    ta.value = fullPrompt(pl);
+    const badge = card.querySelector(".badge");
+    const preview = card.querySelector(".preview");
+    const setImage = (src) => {
+      preview.innerHTML = src ? `<img src="${src}" alt="">` : "";
+      badge.className = "badge " + (src ? "ok" : "no");
+      badge.textContent = src ? "✅ 이미지 적용됨" : "이미지 없음 (코드 렌더링 중)";
+    };
+    setImage(proj.image);
+
+    card.querySelector(".copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(ta.value); }
+      catch { ta.select(); document.execCommand("copy"); }
+      toast(`${pl.name_ko} 프롬프트를 복사했습니다 — 제미나이 · ChatGPT 둘 다에 붙여넣어 2안을 만드세요`);
+    };
+    card.querySelector(".open").onclick = () => window.open("https://gemini.google.com/app", "_blank", "noopener");
+    card.querySelector(".open-gpt").onclick = () => window.open("https://chatgpt.com/", "_blank", "noopener");
+
+    const drop = card.querySelector(".drop");
+    const input = drop.querySelector("input");
+    const upload = async (file) => {
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast("PNG / JPG / WEBP 이미지만 올릴 수 있습니다");
+      drop.classList.add("busy");
+      try {
+        const res = await fetch(`/api/planet-image/${pl.id}`, { method: "POST", body: file, headers: { "X-Merge": "1" } });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error || res.status);
+        const st = await fetch("/api/state").then((r) => r.json());
+        setImage(st.projects.find((p) => p.id === pl.id)?.image);
+        toast(`✅ ${pl.name_ko} 행성 이미지 적용 완료! 우주 화면을 새로고침하세요`);
+      } catch (e) {
+        toast("업로드 실패: " + e.message);
+      } finally {
+        drop.classList.remove("busy");
+      }
+    };
+    input.onchange = () => upload(input.files[0]);
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); upload(e.dataTransfer.files[0]); };
+    grid.appendChild(card);
+  }
+})();
+</script>
+</body>
+</html>

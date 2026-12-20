@@ -1,0 +1,9 @@
+# 볼트 노트에서 뽑은 개인 데이터 · 실행 기록 — GitHub에 올리지 않는다
+data/vault.json
+data/handoffs.json
+data/projects.json
+__pycache__/
+*.pyc
+.env
+.scratch/
+research/.scout_err.log

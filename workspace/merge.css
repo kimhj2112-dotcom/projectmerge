@@ -1,0 +1,120 @@
+/* =========================================================
+ * whatareaidoing 작업실 × Company Agent Universe — 우주 테마 덧칠 + 핸드오프 패널
+ * (원래 style.css 는 그대로 두고 색 토큰만 바꾼다)
+ * ========================================================= */
+:root {
+  --bg-page: #04060f;
+  --bg-card: rgba(14, 20, 44, 0.78);
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+  --border-light: rgba(140, 170, 255, 0.18);
+  --border-hover: rgba(140, 170, 255, 0.4);
+  --text-primary: #e6ecff;
+  --text-secondary: #aab4dc;
+  --text-muted: #7c88b5;
+  --accent-primary: #c7d2fe;
+  --progress-fill: #7dd3fc;
+  --status-ok-bg: rgba(16, 185, 129, .14);  --status-ok-text: #6ee7b7;  --status-ok-border: rgba(110, 231, 183, .35);
+  --status-warn-bg: rgba(251, 146, 60, .14); --status-warn-text: #fdba74; --status-warn-border: rgba(253, 186, 116, .4);
+  --status-no-bg: rgba(148, 163, 184, .12);  --status-no-text: #cbd5e1;  --status-no-border: rgba(203, 213, 225, .25);
+  --status-hold-bg: rgba(96, 165, 250, .14); --status-hold-text: #93c5fd; --status-hold-border: rgba(147, 197, 253, .35);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
+  --shadow-md: 0 10px 34px rgba(0, 0, 0, .5);
+}
+body { background: radial-gradient(ellipse at 20% -10%, #18204a 0%, #04060f 55%) fixed; min-height: 100vh; }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.due-badge.is-suggestion { background-color: rgba(255, 255, 255, .04); }
+.connection-card.status-warn { background-color: rgba(251, 146, 60, .07); }
+.connection-card.status-hold { background-color: rgba(96, 165, 250, .07); }
+.summary-bar, .project-card, .assistant-card, .connection-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.toast { background-color: #1e293b; }
+
+/* 상단 바 */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar h1 {
+  font-size: 22px; letter-spacing: .12em; font-weight: 900;
+  background: linear-gradient(90deg, #c7d2fe, #7dd3fc, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.topbar p { font-size: 12.5px; color: var(--text-muted); }
+.back-universe {
+  flex: none; padding: 9px 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 13px; color: #fff;
+  background: linear-gradient(90deg, rgba(37, 99, 235, .85), rgba(124, 58, 237, .85)); box-shadow: 0 6px 24px rgba(37, 99, 235, .35);
+  transition: transform .15s;
+}
+.back-universe:hover { transform: translateY(-1px); }
+
+/* 카드 위 행성 표시 */
+.planet-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--pc); margin-bottom: 6px; }
+.planet-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px var(--pc); }
+.project-card.is-link:hover { box-shadow: 0 0 0 1px var(--pc, var(--progress-fill)), 0 10px 30px rgba(0, 0, 0, .45), 0 0 30px color-mix(in srgb, var(--pc, #7dd3fc) 25%, transparent); }
+
+/* 등장 모션: 섹션 · 카드가 차례로 떠오른다 */
+.rise { opacity: 0; transform: translateY(14px); animation: rise .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.progress-bar { animation: fill 1.2s cubic-bezier(.2, .8, .2, 1) both; transform-origin: left; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ---------------- 핸드오프 패널 ---------------- */
+.handoff-panel {
+  position: relative; overflow: hidden; border-radius: 18px; padding: 22px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--pc) 18%, rgba(14, 20, 44, .9)), rgba(10, 14, 32, .92));
+  border: 1px solid color-mix(in srgb, var(--pc) 55%, transparent);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--pc) 22%, transparent), var(--shadow-md);
+}
+.handoff-panel::before { /* 위에서 아래로 훑는 스캔 빛 */
+  content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--pc) 22%, transparent), transparent);
+  animation: scan 2.4s ease .3s 1 both;
+}
+@keyframes scan { from { top: -40%; } to { top: 110%; } }
+.ho-head { display: flex; align-items: center; gap: 16px; }
+.ho-orb {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; background-size: cover; background-position: center;
+  box-shadow: 0 0 26px var(--pc); animation: orb 8s linear infinite; transform: scale(1.12);
+}
+@keyframes orb { to { background-position: 200% center; } }
+.ho-head small { color: var(--text-muted); font-size: 12px; }
+.ho-head h2 { font-size: 21px; margin-top: 2px; }
+.ho-head h2 span { color: var(--pc); }
+.ho-head .ho-close { margin-left: auto; align-self: flex-start; background: none; border: 0; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+.ho-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; margin-top: 18px; }
+@media (max-width: 860px) { .ho-grid { grid-template-columns: 1fr; } }
+
+.ho-steps { list-style: none; position: relative; display: flex; flex-direction: column; gap: 10px; }
+.ho-steps::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--pc), transparent); opacity: .5; }
+.ho-steps li { position: relative; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.ho-steps li .n {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12px;
+  background: #0b1024; border: 2px solid var(--c); color: var(--c); z-index: 1; transition: all .25s;
+}
+.ho-steps li b { color: var(--c); font-size: 12px; display: block; }
+.ho-steps li.done .n { background: var(--c); color: #0b1024; }
+.ho-steps li.done .t { text-decoration: line-through; opacity: .55; }
+
+.ho-prompt { display: flex; flex-direction: column; min-width: 0; }
+.ho-prompt pre, .ho-prompt textarea {
+  height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.65 "Pretendard", system-ui, sans-serif;
+  background: rgba(0, 0, 0, .42); color: #dbe3ff; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; width: 100%; resize: vertical;
+}
+.ho-prompt textarea:focus { outline: none; border-color: var(--pc); }
+.ho-prompt pre.typing::after { content: "▍"; color: var(--pc); animation: blink .7s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.ho-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ho-actions button {
+  padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border-light); background: rgba(255, 255, 255, .06);
+  color: var(--text-primary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.ho-actions button:hover { border-color: var(--pc); transform: translateY(-1px); }
+.ho-actions .primary {
+  color: #fff; border: 0; background: linear-gradient(90deg, var(--pc), #7c3aed, var(--pc)); background-size: 200% 100%;
+  animation: shimmer 3s linear infinite; box-shadow: 0 6px 22px color-mix(in srgb, var(--pc) 45%, transparent);
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.ho-hint { margin-top: 8px; font-size: 11.5px; color: var(--text-muted); }
+.ho-blocked { margin-top: 10px; font-size: 12.5px; color: var(--status-warn-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
+  .progress-bar, .handoff-panel::before, .ho-orb, .ho-actions .primary { animation: none; }
+}
+#app { display: flex; flex-direction: column; gap: 32px; }
+#handoff:empty { display: none; }

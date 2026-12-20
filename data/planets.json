@@ -1,0 +1,283 @@
+{
+  "_설명": "볼트 1. Project/ 폴더 이름 → 행성. PC · 폰 주소는 볼트 카드의 'PC 주소 · 폰 주소' 줄을 먼저 쓰고, 없을 때만 여기 localUrl · phoneUrl. paseoCwd: Paseo의 Claude 대화를 열 폴더(없으면 볼트). 여기에 없는 새 프로젝트도 자동으로 행성이 생긴다.",
+  "projects": {
+    "companyagent": {
+      "id": "polaris",
+      "planet": "폴라리스",
+      "texture": "lava",
+      "color": "#f59e0b",
+      "theme": "golden molten lava planet with glowing cracks",
+      "lead": "commander",
+      "media": "이미지",
+      "localUrl": "http://localhost:8800/",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8800/"
+    },
+    "프로젝트 대시보드": {
+      "id": "andromeda",
+      "planet": "안드로메다",
+      "texture": "gas",
+      "rings": true,
+      "color": "#a855f7",
+      "theme": "violet and magenta gas giant with bright rings",
+      "lead": "cargo",
+      "media": "",
+      "localUrl": "http://localhost:8800/workspace/",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8800/workspace/"
+    },
+    "skillallabout": {
+      "id": "rigel",
+      "planet": "리겔",
+      "texture": "jungle",
+      "color": "#22c55e",
+      "theme": "lush green jungle planet with emerald oceans",
+      "lead": "scout",
+      "media": "",
+      "localUrl": "http://localhost:8821/",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8820/",
+      "paseoCwd": "C:\\Users\\T470\\skillallabout"
+    },
+    "카톡 Claude 챗봇": {
+      "id": "sirius",
+      "planet": "시리우스",
+      "texture": "ice",
+      "color": "#22d3ee",
+      "theme": "frozen ice crystal planet glowing cyan",
+      "lead": "cargo",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\kakaorea"
+    },
+    "중고판매 자동화": {
+      "id": "orion",
+      "planet": "오리온",
+      "texture": "ocean",
+      "color": "#3b82f6",
+      "theme": "deep blue ocean world with swirling white clouds",
+      "lead": "scribe",
+      "media": "이미지"
+    },
+    "주식 자동매매": {
+      "id": "vega",
+      "planet": "베가",
+      "texture": "desert",
+      "color": "#ef4444",
+      "theme": "red desert planet with canyons and dust storms",
+      "lead": "cargo",
+      "media": ""
+    },
+    "쇼츠 영상 제작": {
+      "id": "capella",
+      "planet": "카펠라",
+      "texture": "gas",
+      "color": "#ec4899",
+      "theme": "pink and coral cinematic storm planet with film-reel like bands",
+      "lead": "atelier",
+      "media": "영상"
+    },
+    "세컨브레인 만들기": {
+      "id": "deneb",
+      "planet": "데네브",
+      "texture": "ice",
+      "color": "#818cf8",
+      "theme": "indigo crystalline planet with glowing neural network veins",
+      "lead": "commander",
+      "media": ""
+    },
+    "projectmerge": {
+      "id": "arcturus",
+      "planet": "아크투루스",
+      "texture": "gas",
+      "color": "#14b8a6",
+      "theme": "twin-toned merged planet: teal ocean hemisphere and golden nebula hemisphere swirling together along a glowing seam",
+      "lead": "cargo",
+      "media": "이미지",
+      "localUrl": "http://localhost:8800/",
+      "paseoCwd": "C:\\Users\\T470\\projectmerge",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8800/"
+    },
+    "trendblog": {
+      "id": "altair",
+      "planet": "알타이르",
+      "texture": "ocean",
+      "color": "#f43f5e",
+      "theme": "vibrant coral and magenta ocean world with glowing wave-like trend lines of light rippling across its clouds",
+      "lead": "scribe",
+      "media": "이미지",
+      "localUrl": "http://localhost:8770/",
+      "paseoCwd": "C:\\Users\\T470\\trendblog",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8770/"
+    },
+    "makeshort": {
+      "id": "procyon",
+      "planet": "프로키온",
+      "texture": "gas",
+      "color": "#e879f9",
+      "theme": "neon fuchsia and electric cyan planet with vertical light bands and a glowing play-button shaped storm",
+      "lead": "atelier",
+      "media": "영상",
+      "localUrl": "http://localhost:8771/",
+      "paseoCwd": "C:\\Users\\T470\\makeshort",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8771/"
+    },
+    "moneylink": {
+      "id": "spica",
+      "planet": "스피카",
+      "texture": "desert",
+      "color": "#eab308",
+      "theme": "golden planet crossed by glowing chain-link like rings of light connecting bright nodes",
+      "lead": "scout",
+      "media": "",
+      "localUrl": "http://localhost:8811/",
+      "paseoCwd": "C:\\Users\\T470\\moneylink",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8810/"
+    },
+    "myfolder": {
+      "id": "canopus",
+      "planet": "카노푸스",
+      "texture": "ocean",
+      "color": "#0ea5e9",
+      "theme": "calm turquoise ocean world with gentle wave patterns and a soft peach sunrise glow on the horizon",
+      "lead": "cargo",
+      "media": "",
+      "localUrl": "http://localhost:5174/",
+      "paseoCwd": "C:\\Users\\T470\\myfolder",
+      "phoneUrl": "http://100.106.67.91:5174/"
+    },
+    "detailpagemaker": {
+      "id": "mira",
+      "planet": "미라",
+      "texture": "desert",
+      "color": "#f97316",
+      "lead": "atelier",
+      "media": "이미지",
+      "paseoCwd": "C:\\Users\\T470\\OneDrive\\문서\\GitHub\\detailpagemaker"
+    },
+    "higsmake": {
+      "id": "bellatrix",
+      "planet": "벨라트릭스",
+      "texture": "gas",
+      "color": "#a855f7",
+      "lead": "atelier",
+      "media": "영상",
+      "paseoCwd": "C:\\Users\\T470\\higsmake"
+    },
+    "makelong": {
+      "id": "aldebaran",
+      "planet": "알데바란",
+      "texture": "desert",
+      "color": "#dc2626",
+      "lead": "atelier",
+      "media": "영상",
+      "paseoCwd": "C:\\Users\\T470\\makelong"
+    },
+    "makemusic": {
+      "id": "lyra",
+      "planet": "리라",
+      "texture": "ice",
+      "color": "#38bdf8",
+      "lead": "atelier",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\makemusic"
+    },
+    "makeup": {
+      "id": "adhara",
+      "planet": "아다라",
+      "texture": "jungle",
+      "color": "#f472b6",
+      "lead": "cargo",
+      "media": "이미지",
+      "paseoCwd": "C:\\Users\\T470\\makeup"
+    },
+    "motionzip": {
+      "id": "antares",
+      "planet": "안타레스",
+      "texture": "lava",
+      "color": "#ef4444",
+      "lead": "atelier",
+      "media": "영상",
+      "paseoCwd": "C:\\Users\\T470\\motionzip"
+    },
+    "reaallabout": {
+      "id": "mirach",
+      "planet": "미라크",
+      "texture": "gas",
+      "color": "#fb923c",
+      "lead": "cargo",
+      "media": "이미지",
+      "paseoCwd": "C:\\Users\\T470\\reaallabout"
+    },
+    "skillwrite": {
+      "id": "alnair",
+      "planet": "알나이르",
+      "texture": "ocean",
+      "color": "#2dd4bf",
+      "lead": "scribe",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\skillwrite"
+    },
+    "stock": {
+      "id": "hadar",
+      "planet": "하다르",
+      "texture": "ice",
+      "color": "#22c55e",
+      "lead": "cargo",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\stock"
+    },
+    "utubcopychange": {
+      "id": "nunki",
+      "planet": "눈키",
+      "texture": "ocean",
+      "color": "#64748b",
+      "lead": "commander",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\utubcopychange"
+    },
+    "writebetter": {
+      "id": "alphard",
+      "planet": "알파르드",
+      "texture": "jungle",
+      "color": "#84cc16",
+      "lead": "scribe",
+      "media": "",
+      "paseoCwd": "C:\\Users\\T470\\writebetter"
+    },
+    "adminoneroom": {
+      "id": "castor",
+      "planet": "카스토르",
+      "texture": "jungle",
+      "color": "#84cc16",
+      "theme": "lime green jungle planet with cozy glowing settlements",
+      "lead": "cargo",
+      "media": "",
+      "localUrl": "http://localhost:8777/",
+      "paseoCwd": "C:\\Users\\T470\\adminoneroom",
+      "phoneUrl": "https://desktop-usrebh4.tail2e5475.ts.net:8777/"
+    }
+  },
+  "auto": [
+    {
+      "texture": "ocean",
+      "color": "#0ea5e9"
+    },
+    {
+      "texture": "jungle",
+      "color": "#84cc16"
+    },
+    {
+      "texture": "desert",
+      "color": "#fb923c"
+    },
+    {
+      "texture": "gas",
+      "color": "#c084fc"
+    },
+    {
+      "texture": "ice",
+      "color": "#67e8f9"
+    },
+    {
+      "texture": "lava",
+      "color": "#facc15"
+    }
+  ]
+}
