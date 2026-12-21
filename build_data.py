@@ -23,7 +23,7 @@ except AttributeError:
     pass
 
 # 볼트 위치 — 다른 PC에서 드라이브 글자가 다르면 이 한 줄만 고친다
-VAULT = Path(os.environ.get("VAULT", r"G:\내 드라이브\ObsidianVault"))  # 환경변수 VAULT 로 바꿀 수 있다
+VAULT = Path(os.environ.get("VAULT") or os.environ.get("VAULT_PATH") or (r"G:\내 드라이브\ObsidianVault" if os.name == "nt" else Path.home() / "ObsidianVault"))  # 환경변수 VAULT 로 바꿀 수 있다
 
 PROJECT_DIR = "1. Project"
 TABLE_NOTE = Path(PROJECT_DIR) / "프로젝트 대시보드" / "AI 비서 · 연결 현황.md"
